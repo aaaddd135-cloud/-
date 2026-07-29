@@ -1,0 +1,43 @@
+{
+  "name": "xingtu-desktop-pet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "照片中中央戴眼镜男子的透明桌面爬行宠物",
+  "author": "Xingtu Desktop Pet",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env ELECTRON_RENDERER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "verify": "npm.cmd run build && npm.cmd run test && node scripts/verify-assets.cjs",
+    "build:exe": "npm.cmd run verify && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@vitejs/plugin-react": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest",
+    "cross-env": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "wait-on": "latest"
+  },
+  "build": {
+    "appId": "com.xingtu.desktoppet",
+    "productName": "星途桌宠",
+    "directories": { "output": "release", "buildResources": "build" },
+    "electronDist": "node_modules/electron/dist",
+    "compression": "maximum",
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "extraResources": [{ "from": "scripts/windows-visible-windows.ps1", "to": "scripts/windows-visible-windows.ps1" }],
+    "asar": true,
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "portable", "arch": ["x64"] }] },
+    "portable": { "artifactName": "Xingtu-Desktop-Pet-${version}-portable.exe" }
+  }
+}
