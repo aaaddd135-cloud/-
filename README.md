@@ -29,3 +29,5 @@ npm.cmd run dev
 npm.cmd run verify
 npm.cmd run build:exe
 ```
+##  演示
+<img width="119" height="98" alt="image" src="https://github.com/user-attachments/assets/c6a0494f-8c4b-4d4c-ad8d-39a9ec422576" />
